@@ -1,4 +1,3 @@
-
 # Solar Follower
 
 ## Introduction
@@ -12,7 +11,7 @@ This project focuses on the design and implementation of a solar tracking system
 
 ## License
 
-This project is licensed under the terms of the MIT License.
+This work is licensed under a Creative Commons Attribution 4.0 International License.
 
 ## Project Status
 
