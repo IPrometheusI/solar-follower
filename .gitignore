@@ -1,0 +1,13 @@
+# Archivos locales de macOS
+.DS_Store
+
+# Source local del paper: el repositorio publica únicamente el PDF compilado
+Panel_Solar/
+
+# Auxiliares de LaTeX
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.synctex.gz
