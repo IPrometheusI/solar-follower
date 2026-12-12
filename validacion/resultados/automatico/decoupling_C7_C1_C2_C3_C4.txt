@@ -1,0 +1,20 @@
+=== stdout ===
+
+Note: No compatibility mode selected!
+
+
+Circuit: * auto-generated testbench for decoupling analysis: +5v rail
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1201
+z_min               =  9.75481e-02 at=  4.89779e+05
+f_at_zmin           =  4.89759e+05
+z_at_1m             =  1.00167e-01
+z_at_100k           =  1.03129e-01
+ngspice-47 done
+
+=== stderr ===
+

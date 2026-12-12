@@ -1,0 +1,73 @@
+* Modelos comportamentales para ngspice. Consulte README.md.
+.model Schottky5819 D(Is=10u N=1.1 Rs=.17 Cjo=110p Bv=40 Ibv=1m)
+.model LedRojo D(Is=1e-20 N=1.8 Rs=10)
+.model Clamp293 D(Is=1p N=1.6 Rs=.30)
+.model Interruptor SW(Ron=.001 Roff=1e10 Vt=.5 Vh=.05)
+.model SalidaKY SW(Ron=100 Roff=1e12 Vt=.5 Vh=.05)
+.func estado(x, umbral) {0.5*(1+tanh((x-umbral)/.02))}
+
+.subckt LM358_CMP vp vm out vcc params: vos=0
+* Aproximacion de la saturacion y respuesta transitoria a 25 grados C.
+* Las entradas fuera del rango de modo comun se marcan en el analisis.
+Ip vcc vp 20n
+Im vcc vm 20n
+Bmeta meta 0 V={min(max(1.4+100k*(v(vp,vm)+vos),.02),max(.02,v(vcc)-1.5))}
+Bpendiente 0 polo I={v(meta,polo)/(20+abs(v(meta,polo))/.3)}
+Cpolo polo 0 1u
+Rpolo polo 0 10meg
+Eout out 0 polo 0 1
+.ends
+
+.subckt HCT04 in out vcc
+Cin in 0 5p
+Bniv nivel 0 V={v(vcc)*(1-estado(v(in),1.4))}
+Rout nivel out 100
+Cout out 0 100p
+.ends
+
+.subckt HCT08 in1 in2 out vcc
+Cin1 in1 0 5p
+Cin2 in2 0 5p
+Bniv nivel 0 V={v(vcc)*estado(v(in1),1.4)*estado(v(in2),1.4)}
+Rout nivel out 100
+Cout out 0 100p
+.ends
+
+.subckt L293D_MEDIO in en out vbat
+* Caidas tipicas ST: 1.4 V (alta) y 1.2 V (baja) a 600 mA.
+* Se extrapola la curva fuera de esa corriente para identificar sobrecarga.
+Balto_drop vbat alto V={.9*tanh(i(Balto_drop)/.02)+.83233*i(Balto_drop)}
+Bbajo_drop bajo 0 V={.65*tanh(i(Bbajo_drop)/.02)+.91567*i(Bbajo_drop)}
+Balto control_alto 0 V={estado(v(in),1.8)*estado(v(en),1.8)}
+Bbajo control_bajo 0 V={(1-estado(v(in),1.8))*estado(v(en),1.8)}
+Salto alto out control_alto 0 Interruptor
+Sbajo out bajo control_bajo 0 Interruptor
+Dsup out vbat Clamp293
+Dinf 0 out Clamp293
+.ends
+
+.subckt LM2940_APROX vin vout params: drop=.20 vref=5
+* Paso unidireccional, dropout fijado y desacoplo externo.
+* Sin modelo de estabilidad de lazo ni proteccion termica.
+Bpaso vin vout I={max(0,min(1.6,(min(vref,v(vin)-drop)-v(vout))/.06))}
+Biq vin 0 I={.015*estado(v(vin),1.5)}
+.ends
+
+.subckt KY032 orden conectado s vcc
+* Salida activa en 0. El interruptor abierto permite probar R8/R9.
+Bnivel nivel 0 V={v(vcc)*v(orden)}
+Ssalida nivel s conectado 0 SalidaKY
+Bconsumo vcc 0 I={.020*v(conectado)*estado(v(vcc),2)}
+.ends
+
+.subckt DG01D a b params: rm=4.5 lm=.5m mov=1 tmov=15m
+* R/L de inducido con fuerza contraelectromotriz de primer orden.
+* DC en marcha: 4.5 V / 190 mA. mov=0 mantiene el rotor bloqueado.
+Vmed a rama 0
+Rarm rama bobina {rm}
+Larm bobina fem {lm}
+Bfem fem b V={v(velocidad)}
+Cem velocidad 0 {tmov}
+Rem velocidad 0 1
+Bmov 0 velocidad I={mov*(4.5/.190-rm)*i(Vmed)}
+.ends

@@ -1,0 +1,7 @@
+caso,segundos,drv_a_anterior,drv_b_anterior,drv_a,drv_b,ldr_up_kohm,delta_divisores_V,delta_ldr_previo_V,delta_ldr_posterior_V
+nominal,0.3234,1,0,0,1,63.01,0.3337,0.0785,0.4727
+nominal,0.7562,0,1,1,0,36.07,-0.2729,-0.0651,-0.3144
+desajuste_1,0.3116,1,0,0,1,61.24,0.3227,0.0707,0.4949
+desajuste_1,0.7624,0,1,1,0,35.14,-0.2777,-0.0718,-0.4165
+desajuste_2,0.3356,1,0,0,1,64.84,0.345,0.0863,0.548
+desajuste_2,0.75,0,1,1,0,37.0,-0.2687,-0.059,-0.4515

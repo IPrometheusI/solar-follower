@@ -1,0 +1,124 @@
+{
+  "analyzer_type": "spice",
+  "schema_version": "1.4.0",
+  "summary": {
+    "total": 3,
+    "total_findings": 0,
+    "pass": 2,
+    "warn": 0,
+    "fail": 0,
+    "skip": 0,
+    "info": 1,
+    "by_severity": {
+      "error": 0,
+      "warning": 0,
+      "info": 3
+    }
+  },
+  "findings": [],
+  "simulation_results": [
+    {
+      "subcircuit_type": "decoupling",
+      "components": [
+        "C7",
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "rail": "+5V",
+      "cap_count": 5,
+      "expected": {},
+      "simulated": {
+        "z_min_ohms": 0.0975,
+        "f_at_zmin_hz": 489759.0,
+        "z_at_1MHz_ohms": 0.1002,
+        "z_at_100kHz_ohms": 0.1031
+      },
+      "delta": {},
+      "model_note": "generic ESR + parasitic L from self-resonant frequency",
+      "status": "pass",
+      "note": "Z=0.100Ω at 1MHz",
+      "cir_file": "decoupling_C7_C1_C2_C3_C4.cir",
+      "log_file": "decoupling_C7_C1_C2_C3_C4.txt",
+      "elapsed_s": 0.072,
+      "reference": "C7/C1/C2/C3/C4"
+    },
+    {
+      "subcircuit_type": "decoupling",
+      "components": [
+        "C6",
+        "C5"
+      ],
+      "rail": "VBAT",
+      "cap_count": 2,
+      "expected": {},
+      "simulated": {
+        "z_min_ohms": 0.0998,
+        "f_at_zmin_hz": 199506.0,
+        "z_at_1MHz_ohms": 0.1078,
+        "z_at_100kHz_ohms": 0.1005
+      },
+      "delta": {},
+      "model_note": "generic ESR + parasitic L from self-resonant frequency",
+      "status": "pass",
+      "note": "Z=0.108Ω at 1MHz",
+      "cir_file": "decoupling_C6_C5.cir",
+      "log_file": "decoupling_C6_C5.txt",
+      "elapsed_s": 0.013,
+      "reference": "C6/C5"
+    },
+    {
+      "subcircuit_type": "inrush",
+      "components": [
+        "C7",
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "regulator": "U5",
+      "expected": {
+        "v_target_V": 5.0,
+        "estimated_inrush_A": 0.474
+      },
+      "simulated": {
+        "i_peak_A": 0.474,
+        "t_peak_us": 42.7,
+        "v_settled_V": 5.0
+      },
+      "delta": {
+        "v_settle_error_pct": 0.0
+      },
+      "status": "info",
+      "note": "Peak inrush 474.0mA at 43µs on the assumed soft-start; not compared against a limit",
+      "cir_file": "inrush_idx0.cir",
+      "log_file": "inrush_idx0.txt",
+      "elapsed_s": 0.014,
+      "reference": "C7/C1/C2/C3/C4"
+    }
+  ],
+  "diagnostics": [],
+  "trust_summary": {
+    "total_findings": 0,
+    "trust_level": "high",
+    "by_confidence": {
+      "deterministic": 0,
+      "heuristic": 0,
+      "datasheet_backed": 0
+    },
+    "by_evidence_source": {
+      "datasheet": 0,
+      "topology": 0,
+      "heuristic_rule": 0,
+      "symbol_footprint": 0,
+      "bom": 0,
+      "geometry": 0,
+      "api_lookup": 0
+    },
+    "provenance_coverage_pct": null
+  },
+  "total_elapsed_s": 0.1,
+  "simulator": "ngspice",
+  "ngspice": "ngspice"
+}

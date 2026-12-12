@@ -1,0 +1,12 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: barrido dc de luz a oscuridad con desequilibrio fijo de resistencias
+
+Doing analysis at TEMP = 25.000000 and TNOM = 25.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1000
+ngspice-47 done

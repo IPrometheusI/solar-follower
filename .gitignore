@@ -11,3 +11,18 @@ Panel_Solar/
 *.log
 *.out
 *.synctex.gz
+
+# KiCad: archivos locales y respaldos
+*.kicad_prl
+*-backups/
+.mcp-backups/
+fp-info-cache
+*.lck
+
+# Cachés locales de Python
+__pycache__/
+*.py[cod]
+
+# Salidas interactivas y de depuración de SPICE
+*.raw
+*.prn

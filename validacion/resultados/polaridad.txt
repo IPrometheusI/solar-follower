@@ -1,0 +1,12 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: proteccion de entrada ante bateria invertida, dc
+
+Doing analysis at TEMP = 25.000000 and TNOM = 25.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 2
+ngspice-47 done

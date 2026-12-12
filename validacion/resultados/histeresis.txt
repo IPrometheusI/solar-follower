@@ -1,0 +1,109 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: barrido triangular lento de una ldr, ambos ky-032 libres
+
+Doing analysis at TEMP = 25.000000 and TNOM = 25.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+bat_in                                 8.63366
+bat_sw                                 8.61534
+vbat                                   8.25607
+c6i                                    8.25607
+v5                                     4.99507
+c7i                                    4.99507
+led_a                                  1.89363
+ldr_up                                0.870291
+ldr_dn                                 1.71405
+cmp_up_p                               0.83269
+amp_up                                    0.02
+cmp_dn_p                               1.79411
+amp_dn                                 3.49506
+xu1a.meta                                 0.02
+xu1a.polo                                 0.02
+xu1b.meta                              3.49507
+xu1b.polo                              3.49506
+xu2a.nivel                             4.99507
+not_up                                 4.99507
+xu2b.nivel                         5.54564e-16
+not_dn                             5.54564e-16
+ky_up                                  4.99008
+ky_dn                                  4.99008
+xu3b.nivel                             4.99507
+drv_a                                  4.99507
+xu3a.nivel                                   0
+drv_b                                        0
+xu4_1.vbat_vmeas_0                     8.25607
+xu4_1.alto                             7.13661
+xu4_1.bajo_vmeas_2                 2.38466e-08
+xu4_1.bajo                         2.38466e-08
+xu4_1.control_alto                           1
+xu4_1.control_bajo                 1.11022e-16
+mot_a                                  7.13635
+xu4_4.vbat_vmeas_0                     8.25607
+xu4_4.alto                             8.25607
+xu4_4.bajo_vmeas_2                    0.891429
+xu4_4.bajo                            0.891429
+xu4_4.control_alto                           0
+xu4_4.control_bajo                           1
+mot_b                                 0.891692
+rup                                         22
+rdn                                         47
+xj6.nivel                              4.99507
+ky_up_orden                                  1
+conectado_up                                 1
+xj7.nivel                              4.99507
+ky_dn_orden                                  1
+conectado_dn                                 1
+fuente                                       9
+motor_a                                7.13635
+xmotor.rama                            7.13635
+xmotor.bobina                          5.94986
+xmotor.fem                             5.94986
+xmotor.velocidad                       5.05817
+v.xmotor.vmed#branch                  0.263663
+b.xmotor.bfem#branch                  0.263663
+b.xj7.bnivel#branch               -4.99008e-05
+b.xj6.bnivel#branch               -4.99008e-05
+b.xu4_4.bbajo#branch                         0
+b.xu4_4.balto#branch                         0
+b.xu4_4.bbajo_drop#branch             0.263663
+v.xu4_4.v_bbajo_drop#branch           0.263663
+b.xu4_4.balto_drop#branch          7.36437e-10
+v.xu4_4.v_balto_drop#branch        7.36437e-10
+b.xu4_1.bbajo#branch                         0
+b.xu4_1.balto#branch                         0
+b.xu4_1.bbajo_drop#branch          7.13635e-10
+v.xu4_1.v_bbajo_drop#branch        7.13635e-10
+b.xu4_1.balto_drop#branch             0.263663
+v.xu4_1.v_balto_drop#branch           0.263663
+b.xu3a.bniv#branch                           0
+b.xu3b.bniv#branch                 9.03083e-19
+b.xu2b.bniv#branch                -3.31146e-34
+b.xu2a.bniv#branch                 -2.9827e-18
+b.xu1b.bmeta#branch                          0
+b.xu1a.bmeta#branch                          0
+l.xmotor.larm#branch                  0.263663
+e.xu1b.eout#branch                -3.61904e-06
+e.xu1a.eout#branch                 1.72913e-06
+vs_mot#branch                         0.263663
+vcondn#branch                                0
+vconup#branch                                0
+vkydn#branch                                 0
+vkyup#branch                                 0
+vrdn#branch                                  0
+vrup#branch                                  0
+vbat#branch                          -0.366339
+
+ Reference value :  2.38190e-01
+ Reference value :  4.85550e-01
+ Reference value :  7.40790e-01
+No. of Data Rows : 45224
+ngspice-47 done

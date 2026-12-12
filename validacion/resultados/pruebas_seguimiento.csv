@@ -1,0 +1,15 @@
+segundos,prueba,direccion_esperada,drv_a,drv_b,motor_V,motor_A,delta_ldr_V,resultado
+0.12,LDR superior más iluminada,1,1,0,6.2447,0.26366,-0.8438,Cumple
+0.22,KY_DN detecta obstáculo,0,0,0,0.0168,-0.00025,-0.8437,Cumple
+0.252,KY_DN vuelve a liberar A,1,1,0,6.2053,0.27641,-0.8438,Cumple
+0.3,KY_DN desconectado,0,0,0,0.0898,-0.00135,-0.8439,Cumple
+0.48,LDR iguales tras giro A,0,1,0,6.2447,0.26366,-0.212,Falla
+0.65,Giro B con KY_DN todavía activo,-1,0,1,-6.2447,-0.26366,0.8545,Cumple
+0.795,KY_UP detecta obstáculo,0,0,0,-0.0013,2e-05,0.8545,Cumple
+0.86,KY_UP vuelve a liberar B,-1,0,1,-6.2447,-0.26367,0.8545,Cumple
+0.99,LDR iguales tras giro B,0,0,1,-6.2447,-0.26366,0.212,Falla
+1.18,LDR inferior más iluminada,-1,0,1,-6.2447,-0.26366,0.8545,Cumple
+1.265,KY_UP detecta obstáculo nuevamente,0,0,0,-0.011,0.00016,0.8545,Cumple
+1.345,KY_UP desconectado,0,0,0,-0.0588,0.00088,0.8547,Cumple
+1.425,Ambos finales de carrera activos,0,0,0,-0.0001,0.0,0.8547,Cumple
+1.62,Giro A con KY_UP todavía activo,1,1,0,6.2447,0.26366,-0.8438,Cumple

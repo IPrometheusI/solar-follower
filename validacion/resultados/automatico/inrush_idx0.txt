@@ -1,0 +1,30 @@
+=== stdout ===
+
+Note: No compatibility mode selected!
+
+
+Circuit: * auto-generated testbench for inrush analysis: u5 (ldo)
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+ramp                                         0
+sense                                        0
+out                                          0
+vsense#branch                                0
+vreg#branch                                  0
+
+
+No. of Data Rows : 1517
+t_peak              =  4.26508e-05
+v_settled           =  5.00000e+00
+ngspice-47 done
+
+=== stderr ===
+
