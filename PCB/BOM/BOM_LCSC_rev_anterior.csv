@@ -1,0 +1,23 @@
+﻿Quantity,LCSC Part Number,Manufacture Part Number,Manufacturer,Designator,Value,Footprint,Stock,Unit Price (USD),Subtotal (USD),Nota
+5,C1620058,K104K10X7RF5UL2,Vishay Intertech,"C1, C2, C3, C4, C5",100nF,Capacitor_THT:C_Disc_D3.0mm_W2.0mm_P2.50mm,178,0.1307,0.65,"Vishay K104K10X7RF5UL2, X7R 50 V, patas a 2,5 mm"
+1,C4155448,MAL214256101E3,Vishay Intertech,C6,100uF 25V,Capacitor_THT:CP_Radial_D6.3mm_P2.50mm,142,0.3221,0.32,"Vishay, D6,3 x 12,5 mm, patas a 2,5 mm"
+1,C88724,25YXF47MEFC5X11,Rubycon,C7,47uF,Capacitor_THT:CP_Radial_D5.0mm_P2.00mm,40497,0.0582,0.06,"Rubycon 25 V, D5 x 11 mm, patas a 2 mm (salida del LDO, ≥ 22 µF)"
+1,C99771,204-10SURD/S530-A3-L,Everlight Elec,D1,PWR,LED_THT:LED_D3.0mm,196665,0.0333,0.03,LED rojo de 3 mm; la pata larga (ánodo) va hacia R7
+1,C110032,1N5819,STMicroelectronics,D2,1N5819,Diode_THT:D_DO-41_SOD81_P7.62mm_Horizontal,22736,0.1146,0.11,Schottky 1 A 40 V; la banda (cátodo) va hacia C6
+1,C3095842,PJ-202A,CUI,J1,BAT_9V,Connector_BarrelJack:BarrelJack_Horizontal,68,0.9786,0.98,"Jack 5,5/2,1 mm, centro positivo (la misma parte usada en MUX7)"
+1,C3819527,1984617,Phoenix Contact,J3,MOTOR,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-2-3.5-H_1x02_P3.50mm_Horizontal",442,0.6704,0.67,"Phoenix Contact PT 1,5/2-3,5-H (1984617), paso 3,5 mm"
+2,C492401,PZ254V-11-02P,XFCN,"J4, J5","LDR_DN, LDR_UP",Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,1088237,0.0187,0.04,"Header macho 1x2, 2,54 mm"
+2,C49257,2.54-1*3P针,BOOMELE Boom Precision Elec,"J6, J7","KY032_DN, KY032_UP",Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,253882,0.0284,0.06,"Header macho 1x3, 2,54 mm"
+4,C172965,MFR-25FTE52-100K,YAGEO,"R1, R2, R8, R9",100k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,44346,0.0155,0.06,"YAGEO MFR-25 1 %, 1/4 W"
+2,C172986,MFR-25FTE52-22K,YAGEO,"R3, R5",22k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,1013,0.0162,0.03,"YAGEO MFR-25 1 %, 1/4 W"
+2,C173019,MFR-25FTE52-470K,YAGEO,"R4, R6",470k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,27709,0.0181,0.04,"YAGEO MFR-25 1 %, 1/4 W"
+1,C1364484,MFR-25FBF52-1K,YAGEO,R7,1k,Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical,12445,0.0296,0.03,"YAGEO MFR-25 1 %, 1/4 W; R7 se monta en vertical"
+1,C221829,OS102011MS2QN1,C K,SW1,ON/OFF,Button_Switch_THT:SW_Slide_SPDT_Straight_CK_OS102011MS2Q,5274,0.6606,0.66,"C&K OS102011MS2QN1: contactos de 100 mA a 12 V, menos que la corriente del motor"
+1,C5213,LM358P,Texas Instruments,U1,LM358,Package_DIP:DIP-8_W7.62mm,2883,0.2215,0.22,Texas Instruments LM358P (el catálogo no indica el fabricante; la hoja de datos es de TI)
+1,C50939,SN74HCT04N,Texas Instruments,U2,74HCT04,Package_DIP:DIP-14_W7.62mm,599,0.7229,0.72,
+1,C273646,SN74HCT08N,Texas Instruments,U3,74HCT08,Package_DIP:DIP-14_W7.62mm,70,1.2195,1.22,
+1,C12340,L293D,STMicroelectronics,U4,L293D,Package_DIP:DIP-16_W7.62mm,996,3.2569,3.26,"STMicroelectronics, con diodos de rueda libre integrados"
+1,C9413,LM2940CT-5.0/NOPB,Texas Instruments,U5,LM2940CT-5.0,Package_TO_SOT_THT:TO-220-3_Vertical,779,2.5947,2.59,LDO de 5 V y 1 A en TO-220
+2,C10081,GL5528(10-20),JCHL Shenzhen Jing Chuang He Li Tech,"LDR1, LDR2",GL5528,Fuera de la placa,11761,0.0461,0.09,"Fotoresistencias, una en cada extremo del panel; se conectan a J4 y J5 (10-20 kΩ con luz, 1 MΩ a oscuras)"
+2,,SEN-CB0006: Infrared Obstacle Avoidance Module,CRCibernética,"KY1, KY2",KY-032,Fuera de la placa,,2.95,5.90,"COMPRA EN CRCIBERNÉTICA (no está en LCSC), precio sin IVA. Equivalente al KY-032: salida TTL en bajo con obstáculo. Pines del módulo - / + / S / EN: cablear + a J6/J7-1, - a J6/J7-2 (G) y S a J6/J7-3; EN queda libre. https://crcibernetica.com/infrared-obstacle-avoidance-module/"
+1,,ROB-CBDG01D-M: Gear Motor DG01D (2 motors) Male Connector,CRCibernética,M1,Motorreductor,Fuera de la placa,,7.49,7.49,"COMPRA EN CRCIBERNÉTICA (no está en LCSC), precio sin IVA. Paquete de 2 motores (el segundo queda de repuesto). DG01D: 48:1, 4,5 V óptimo / 6 V máx., 90 RPM, 190 mA sin carga, 1 A bloqueado. Con batería nueva recibe ~6-7 V; para quedar dentro de 6 V use un adaptador de 7,5 V en J1. https://crcibernetica.com/gear-motor-dg01d-2-motors-male-connector/"

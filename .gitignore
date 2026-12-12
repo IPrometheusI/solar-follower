@@ -26,3 +26,7 @@ __pycache__/
 # Salidas interactivas y de depuración de SPICE
 *.raw
 *.prn
+
+# Series reproducibles de la revisión 3.2
+/validacion/rev3.2/resultados/*.dat
+/validacion/rev3.2/resultados/*.txt

@@ -1,0 +1,49 @@
+* Modelos promediados. El circuito de potencia y sus límites están en README.md.
+.model LlavePMOS SW(Ron=.06 Roff=1e10 Vt=2 Vh=.1)
+.model CuerpoPMOS D(Is=1n Rs=.06)
+.model LlavePuente SW(Ron=.001 Roff=1e9 Vt=.5 Vh=.08)
+.model Detector475 SW(Ron=1 Roff=1e10 Vt=4.625 Vh=.003)
+
+.subckt TSR2_2450 vin out params: eficiencia=.90
+* Modelo de balance energético, impedancia de salida aproximada y caída
+* paramétrica bajo 6.5 V. Sin representación del conmutador ni de su lazo.
+Breg 0 entrega I={max(0,min(2,(min(5,max(0,v(vin)-1.25))-v(out))/.035))}
+Vreg entrega out 0
+Bentrada vin 0 I={.0015*estado(v(vin),2)+max(0,v(out)*i(Vreg))/(eficiencia*max(1,v(vin)))}
+.ends
+
+.subckt MCP100_475 vdd ready
+Vuno uno 0 1
+Sbuena uno buena vdd 0 Detector475
+Rbuena buena 0 10k
+Bmala mala 0 V={1-v(buena)}
+Rtiempo buena temporizador 350k
+Ctiempo temporizador 0 1u
+Sdescarga temporizador 0 mala 0 LlavePuente
+Bready ready 0 V={ternary_fcn(v(buena)>.5 && v(temporizador)>.6321,v(vdd),0)}
+.ends
+
+.subckt DRV8833_AVG in_a in_b ready vm out_a out_b ais vint vcp params: trip=.2
+* Puente promediado con freno en 11, alta impedancia en 00/sleep y
+* regulación dependiente de la tensión medida en el shunt externo.
+Ben en 0 V={estado(v(ready),2.5)*estado(v(vm),2.7)}
+Bcmd cmd 0 V={estado(v(in_a),1.5)-estado(v(in_b),1.5)}
+Bswitch conectado 0 V={v(en)*max(estado(v(in_a),1.5),estado(v(in_b),1.5))}
+Bmedida 0 ais I={abs(i(Vlinea))*abs(v(cmd))*v(en)}
+Bdiff fuente out_b V={v(vm)*v(cmd)-i(Vlinea)*(.36+.22*abs(v(cmd)))
++ -tanh(i(Vlinea)/.02)*max(0,(v(ais)-trip)*1500)}
+Slinea fuente rama conectado 0 LlavePuente
+Vlinea rama out_a 0
+Bcomun centro 0 V={v(vm)*max(0,-v(cmd))*v(en)}
+Rcomun centro return .18
+Scomun return out_b conectado 0 LlavePuente
+Rref out_b 0 10meg
+Rflotante out_a out_b 10meg
+Dclamp1 out_a vm Clamp293
+Dclamp2 out_b vm Clamp293
+Dclamp3 0 out_a Clamp293
+Dclamp4 0 out_b Clamp293
+Bvm vm 0 I={.001*v(en)+v(vm)*v(cmd)*i(Vlinea)*v(en)/max(1,v(vm))}
+Bvint vint 0 V={min(3.3,max(0,v(vm)))}
+Bvcp vcp vm V={min(5,max(0,v(vm)))}
+.ends

@@ -1,8 +1,11 @@
 # Validación SPICE del seguidor solar
 
+Este informe conserva el punto de partida con L293D. Los cambios de
+circuitería y los ensayos nuevos están en la [revalidación de la revisión 3.2](rev3.2/README.md).
+
 **Resultado.** La placa de revisión 2.0 pasó 12 de las 14 comprobaciones de seguimiento en ngspice 47. Los dos fallos se producen al volver al equilibrio de las LDR. El arranque y el bloqueo del motor excedieron la corriente nominal del L293D en varios escenarios. El circuito queda pendiente de validación por estos dos hallazgos y por el margen de modo común del LM358 en penumbra.
 
-La simulación parte del [esquemático de KiCad](../PCB/solar_follower.kicad_sch), SHA-256 `251060572bce740dc79ddf801176eca326f2e6e532bd606d3b74515644f9bee3`. El [listado de conexiones](resultados/conexiones_kicad.csv) se exportó con KiCad CLI 10.0.8 y se cotejó con la [red de la placa en SPICE](placa.inc). Los sentidos A y B se definen por la polaridad eléctrica en J3. El sentido físico del panel depende del cableado y del montaje.
+La simulación parte del [esquemático de KiCad del commit inicial](https://github.com/IPrometheusI/solar-follower/blob/b4e8275/PCB/solar_follower.kicad_sch), SHA-256 `251060572bce740dc79ddf801176eca326f2e6e532bd606d3b74515644f9bee3`. El [listado de conexiones](resultados/conexiones_kicad.csv) se exportó con KiCad CLI 10.0.8 y se cotejó con la [red de la placa en SPICE](placa.inc). Los sentidos A y B se definen por la polaridad eléctrica en J3. El sentido físico del panel depende del cableado y del montaje.
 
 ## Seguimiento y finales de carrera
 

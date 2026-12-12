@@ -1,0 +1,33 @@
+Arranque y bloqueo del motor, con caida de bateria en J1
+.include parametros.inc
+.include ../modelos.lib
+.include modelo_potencia.lib
+.include placa.inc
+.include ../sensores.inc
+Vsw encendido 0 1
+.param voc=9 rbat=1 rmotor=4.5 mov=1
+Vbat fuente 0 {voc}
+Rbat fuente bat_in {rbat}
+Vrup rup 0 22
+Vrdn rdn 0 47
+Vkyup ky_up_orden 0 1
+Vkydn ky_dn_orden 0 PWL(0 0 10m 0 10.1m 1 120m 1)
+Vconup conectado_up 0 1
+Vcondn conectado_dn 0 1
+Vs_mot mot_a motor_a 0
+Xmotor motor_a mot_b DG01D rm={rmotor} mov={mov}
+
+.nodeset v(amp_up)=.02 v(amp_dn)=3.49 v(v5)=4.99 v(vbat)=8 v(v5_mot)=5
+.control
+set wr_vecnames
+set wr_singlescale
+tran 50u 120m 0 10u
+let motor_v = v(mot_a,mot_b)
+let motor_a = i(vs_mot)
+let bat_a = -i(vbat)
+let motor_supply = v(v5_mot)
+linearize v(bat_in) v(vbat) v(v5) v(motor_ready) motor_v motor_a bat_a motor_supply v(aisen)
+wrdata resultados/alimentacion.dat v(bat_in) v(vbat) v(v5) v(motor_ready) motor_v motor_a bat_a motor_supply v(aisen)
+quit
+.endc
+.end

@@ -45,6 +45,9 @@ potencia sin depender de un microcontrolador.
 
 ## Diseño electrónico
 
+La [PCB de revisión 3.2](PCB/README.md) amplía el diseño original con una zona de parada,
+accionamiento limitado en corriente y [revalidación en ngspice](validacion/rev3.2/README.md).
+
 El circuito fue diseñado y simulado en Proteus. La etapa lógica combina las
 salidas de los comparadores con los sensores de fin de carrera antes de
 habilitar el puente H.

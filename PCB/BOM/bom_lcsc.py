@@ -32,9 +32,9 @@ KICAD_CLI = os.environ.get("KICAD_CLI", "/Applications/KiCad/KiCad.app/Contents/
 PARTES = {
     "100nF": ("C1620058", "Vishay K104K10X7RF5UL2, X7R 50 V, patas a 2,5 mm"),
     "100uF 25V": ("C4155448", "Vishay, D6,3 x 12,5 mm, patas a 2,5 mm"),
-    "47uF": ("C88724", "Rubycon 25 V, D5 x 11 mm, patas a 2 mm (salida del LDO, ≥ 22 µF)"),
+    "47uF": ("C88724", "Rubycon 25 V, D5 x 11 mm, patas a 2 mm (desacoplo de la lógica)"),
     "PWR": ("C99771", "LED rojo de 3 mm; la pata larga (ánodo) va hacia R7"),
-    "1N5819": ("C110032", "Schottky 1 A 40 V; la banda (cátodo) va hacia C6"),
+    "1N5819": ("C110032", "Schottky 1 A 40 V; la banda (cátodo) va hacia la fuente de Q1"),
     "BAT_9V": ("C3095842", "Jack 5,5/2,1 mm, centro positivo (la misma parte usada en MUX7)"),
     "MOTOR": ("C3819527", "Phoenix Contact PT 1,5/2-3,5-H (1984617), paso 3,5 mm"),
     "LDR_UP": ("C492401", "Header macho 1x2, 2,54 mm"),
@@ -43,14 +43,34 @@ PARTES = {
     "KY032_DN": ("C49257", "Header macho 1x3, 2,54 mm"),
     "100k": ("C172965", "YAGEO MFR-25 1 %, 1/4 W"),
     "22k": ("C172986", "YAGEO MFR-25 1 %, 1/4 W"),
-    "470k": ("C173019", "YAGEO MFR-25 1 %, 1/4 W"),
+    "620k": ("C1370945", "YAGEO MFR-25 1 %, 1/4 W"),
+    "82k": ("C137489", "YAGEO 0805 1 %"),
+    "0.22R 1% 0.5W": ("C327006", "YAGEO RL1206FR-7W0R22L, medida de corriente"),
+    "2.2uF 10V": ("C107366", "Samsung X7R 0805"),
+    "10nF 25V": ("C1710", "Samsung X7R 0805 de 50 V"),
+    "220uF 10V": ("C407869", "Panasonic EEUFR1A221"),
+    "600R @ 100MHz": ("C41556732", "Murata BLM21PG601SN1D"),
+    "AO3401A": ("C15127", "Alpha & Omega Semiconductor"),
+    "DRV8833PWP": ("C50506", "Texas Instruments DRV8833PWPR, encapsulado PWP"),
     "1k": ("C1364484", "YAGEO MFR-25 1 %, 1/4 W; R7 se monta en vertical"),
-    "ON/OFF": ("C221829", "C&K OS102011MS2QN1: contactos de 100 mA a 12 V, menos que la corriente del motor"),
+    "ON/OFF": ("C221829", "C&K OS102011MS2QN1: contactos de 100 mA a 12 V, controla la puerta de Q1"),
     "LM358": ("C5213", "Texas Instruments LM358P (el catálogo no indica el fabricante; la hoja de datos es de TI)"),
     "74HCT04": ("C50939", ""),
     "74HCT08": ("C273646", ""),
-    "L293D": ("C12340", "STMicroelectronics, con diodos de rueda libre integrados"),
-    "LM2940CT-5.0": ("C9413", "LDO de 5 V y 1 A en TO-220"),
+}
+
+POR_HUELLA = {
+    ("100nF", "Capacitor_SMD:C_0805_2012Metric"): ("C49678", "YAGEO X7R 0805 de 50 V"),
+    ("100k", "Resistor_SMD:R_0805_2012Metric"): ("C96346", "YAGEO 0805 1 %"),
+}
+
+POR_COTIZAR = {
+    "TSR2-2450": ("", "TSR 2-2450", "Traco Power",
+                  "https://www.tracopower.com/int/model/tsr-2-2450"),
+    "MCP100T-475I/TT": ("C625125", "MCP100T-475I/TT", "Microchip",
+                       "https://www.lcsc.com/product-detail/C625125.html"),
+    "22uF 16V X7R": ("", "GRM31CZ71C226ME15L", "Murata",
+                     "1206. Comprobar al menos 10 µF efectivos a 5 V."),
 }
 
 # Piezas que no están en la placa: (referencias, cantidad, valor, código LCSC o None, datos si es externa, nota)
@@ -67,8 +87,7 @@ FUERA_DE_PLACA = [
      dict(proveedor="CRCibernética", parte="Gear Motor DG01D (2 motors) Male Connector", codigo="ROB-CBDG01D-M", precio=7.49, unidades=2,
           enlace="https://crcibernetica.com/gear-motor-dg01d-2-motors-male-connector/"),
      "Paquete de 2 motores (el segundo queda de repuesto). DG01D: 48:1, 4,5 V óptimo / 6 V máx., 90 RPM, "
-     "190 mA sin carga, 1 A bloqueado. Con batería nueva recibe ~6-7 V; para quedar dentro de 6 V use un "
-     "adaptador de 7,5 V en J1"),
+     "190 mA sin carga, 1 A bloqueado. El motor se alimenta desde el riel regulado de 5 V"),
 ]
 
 
@@ -103,9 +122,7 @@ def main():
         raise SystemExit(f"No está la base de piezas en {DB}: descárgala con download_jlcpcb_database o indica JLCPCB_DB")
     con = sqlite3.connect(DB)
     grupos = componentes()
-    desconocidos = sorted(v for v, _ in grupos if v not in PARTES)
-    if desconocidos:
-        raise SystemExit(f"Sin código LCSC para: {desconocidos}")
+
 
     def fila_lcsc(codigo, cantidad, refs, valor, huella, nota):
         r = con.execute("select mfr_part, manufacturer, stock, price_json, datasheet from components where lcsc=?", (codigo,)).fetchone()
@@ -120,8 +137,17 @@ def main():
     orden = lambda r: (re.sub(r"\d", "", r), int(re.sub(r"\D", "", r) or 0))
     # Una fila por código LCSC: valores distintos con la misma parte (p. ej. J4 y J5) se juntan
     por_codigo = {}
+    pendientes = []
     for (valor, huella), refs in grupos.items():
-        codigo, nota = PARTES[valor]
+        if valor in POR_COTIZAR:
+            codigo, parte, fabricante, nota = POR_COTIZAR[valor]
+            pendientes.append([len(refs), codigo, parte, fabricante, ", ".join(refs), valor,
+                               huella, "", "", "", f"Por cotizar. {nota}"])
+            continue
+        entrada = POR_HUELLA.get((valor, huella)) or PARTES.get(valor)
+        if entrada is None:
+            raise SystemExit(f"Sin código LCSC para {valor} ({huella})")
+        codigo, nota = entrada
         g = por_codigo.setdefault(codigo, dict(refs=[], valores=[], huella=huella, nota=nota))
         g["refs"] += refs
         g["valores"].append(valor)
@@ -145,10 +171,10 @@ def main():
     os.makedirs(os.path.dirname(CSV), exist_ok=True)
     # Encabezados en inglés: son los que la herramienta de BOM de LCSC reconoce sola al subir el archivo
     with open(CSV, "w", newline="", encoding="utf-8-sig") as fh:
-        w = csv.writer(fh)
+        w = csv.writer(fh, lineterminator="\n")
         w.writerow(["Quantity", "LCSC Part Number", "Manufacture Part Number", "Manufacturer", "Designator", "Value",
                     "Footprint", "Stock", "Unit Price (USD)", "Subtotal (USD)", "Nota"])
-        w.writerows(filas + externas)
+        w.writerows(filas + pendientes + externas)
     for f in filas:
         print(f"{f[1]:10} {f[2][:24]:24} x{f[0]:<3} {float(f[8]):>7.4f} {float(f[9]):>6.2f} USD  existencias {f[7]}")
     for f in externas:
@@ -156,6 +182,8 @@ def main():
     fecha = con.execute("select datetime(max(last_updated), 'unixepoch') from components").fetchone()[0]
     print(f"{len(filas)} líneas LCSC, {sum(f[0] for f in filas)} piezas, {total:.2f} USD sin envío; catálogo del {fecha}")
     print(f"{len(externas)} líneas de compra externa, {sum(float(f[9]) for f in externas):.2f} USD sin IVA")
+    if pendientes:
+        print("POR COTIZAR:", ", ".join(f[4] for f in pendientes))
     if faltan:
         print("SIN EXISTENCIAS SUFICIENTES:", ", ".join(faltan))
     print(f"Escrito {os.path.relpath(CSV)}")

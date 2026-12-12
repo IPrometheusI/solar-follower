@@ -1,0 +1,5 @@
+magnitud,valor
+corriente_inversa_uA,10.0
+VBAT_con_entrada_invertida_V,-1.0
+habilitacion_al_encender_ms,360.9
+motor_antes_de_habilitacion_mA,0.0
