@@ -2,17 +2,31 @@
 
 # Solar Follower
 
-Sistema de seguimiento solar de un eje con control analógico y digital,
-simulado en Proteus y validado mediante una maqueta física.
+Sistema de seguimiento solar de un eje con control analógico y digital.
+El proyecto incluye la maqueta original, simulada en Proteus y validada
+físicamente, y el diseño de la PCB rev. 4.0 con su ensamble en Autodesk Fusion.
 
 ![Proteus](https://img.shields.io/badge/simulación-Proteus-1f6feb)
 ![Control](https://img.shields.io/badge/control-analógico%20%2B%20digital-e16737)
-![Estado](https://img.shields.io/badge/estado-completado-success)
+![PCB rev. 4.0](https://img.shields.io/badge/PCB-rev.%204.0-success)
 
-<img src="docs/images/Maqueta0.jpg" alt="Maqueta final del seguidor solar" width="820">
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/images/ensamble_fusion.png" alt="Ensamble del seguidor solar con el panel y la PCB dentro de la carcasa" width="420"><br>
+      <sub>Ensamble en Autodesk Fusion</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/images/pcb_rev4_kicad.png" alt="Vista 3D de la PCB rev. 4.0 con sus componentes y conectores" width="420"><br>
+      <sub>PCB rev. 4.0 en KiCad</sub>
+    </td>
+  </tr>
+</table>
 
-**[Leer el paper](Panel_Solar_Omega.pdf)** ·
-**[Abrir la simulación de Proteus](Solar_Omega.pdsprj)**
+**[Diseño 3D](3D/README.md)** ·
+**[Diseño de la PCB](PCB/README.md)** ·
+**[Simulación en Proteus](Solar_Omega.pdsprj)** ·
+**[Paper](Panel_Solar_Omega.pdf)**
 
 </div>
 
@@ -45,8 +59,9 @@ potencia sin depender de un microcontrolador.
 
 ## Diseño electrónico
 
-La [PCB de revisión 3.2](PCB/README.md) amplía el diseño original con una zona de parada,
-accionamiento limitado en corriente y [revalidación en ngspice](validacion/rev3.2/README.md).
+La [PCB de revisión 4.0](PCB/README.md) conserva la sencillez del diseño original
+(LM393, L293D y L7805, todo through-hole y alimentado con una pila de 9 V) y agrega
+una zona de parada, con [validación en ngspice](validacion/rev4.0/README.md).
 
 El circuito fue diseñado y simulado en Proteus. La etapa lógica combina las
 salidas de los comparadores con los sensores de fin de carrera antes de
@@ -72,9 +87,18 @@ habilitar el puente H.
 
 ## Diseño mecánico
 
-La maqueta utiliza una base y soportes fabricados a partir de las dimensiones
+El [ensamble en Autodesk Fusion](3D/README.md) integra la carcasa, el panel, el
+motorreductor y los sensores de fin de carrera. La documentación incluye los
+archivos CAD y las piezas para impresión 3D.
+
+La maqueta original utiliza una base y soportes fabricados a partir de las dimensiones
 definidas durante el diseño. El conjunto permite variar el ángulo del panel
 mediante un motorreductor DC.
+
+<p align="center">
+  <img src="docs/images/Maqueta0.jpg" alt="Maqueta física original del seguidor solar" width="720"><br>
+  <sub>Maqueta física original.</sub>
+</p>
 
 <table>
   <tr>

@@ -1,55 +1,130 @@
-# PCB del seguidor solar · revisión 3.2
+# PCB del seguidor solar · revisión 4.0
 
-Proyecto KiCad 10 para un seguidor de un eje. Esta revisión incorpora una zona
-de parada para las LDR, un puente H con limitación de corriente y una
-alimentación conmutada de 5 V. La placa conserva el contorno de **76,5 × 48 mm**,
-los tres agujeros de montaje y la posición de los conectores externos.
+Proyecto KiCad 10 de la placa de control y accionamiento del seguidor solar. La
+revisión 4.0 vuelve a la sencillez de la maqueta original: **tres integrados,
+todo through-hole y alimentación con una pila de 9 V**, y conserva las dos
+correcciones de la revisión 3.2 que sí hacían falta (zona muerta y modo común).
+La placa mantiene el contorno de **76,5 × 48 mm**, los agujeros H2/H3/H4 y la
+posición de J1, J3, J4–J7 y D1, de modo que sigue encajando en la
+[carcasa 3D](../3D/README.md).
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/render_3d_top.png" alt="Cara superior de la PCB rev 4.0" width="420"><br>
+      <sub>Cara superior: logo del TEC y autores</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/render_3d_bottom.png" alt="Cara inferior de la PCB rev 4.0" width="420"><br>
+      <sub>Cara inferior: ecuaciones del circuito</sub>
+    </td>
+  </tr>
+</table>
 
 | Archivo | Uso |
 | --- | --- |
-| [Proyecto KiCad](solar_follower.kicad_pro) | Abrir el esquemático y la placa. |
-| [Esquemático PDF](docs/esquematico.pdf) | Consultar las conexiones y el pinout. |
-| [BOM de la revisión 3.2](BOM/BOM.csv) | Valores, referencias y huellas de la placa actual. |
-| [Revalidación en ngspice](../validacion/rev3.2/README.md) | Pruebas de giro, parada, límites de carrera y alimentación. |
-| [Archivos de fabricación anteriores](fabricacion/README.md) | Gerbers y taladros de la revisión anterior. |
+| [Proyecto KiCad](solar_follower.kicad_pro) | Esquemático y placa. |
+| [Esquemático PDF](docs/esquematico.pdf) | Conexiones y notas de diseño. |
+| [Gerbers para fabricar](fabricacion/solar_follower_gerbers.zip) | Paquete listo para JLCPCB. |
+| [BOM de la placa](BOM/BOM.csv) | Valores, referencias y huellas. |
+| [BOM de compra LCSC](BOM/BOM_LCSC.csv) | Códigos LCSC, existencias y precios para una placa. |
+| [Validación en ngspice](../validacion/rev4.0/README.md) | Seguimiento, zona muerta, modo común y alimentación. |
+
+## Cambios respecto a la revisión 3.2
+
+| | Rev 3.2 | Rev 4.0 |
+| --- | --- | --- |
+| Integrados | LM358, 74HCT04, 74AHCT08, DRV8833, K7805, MCP100 | LM393, L293D, L7805 |
+| Componentes por placa | 42 | 29 |
+| Montaje superficial | 9 (incluido un HTSSOP con pad térmico) | ninguno |
+| Alimentación | adaptador regulado de 9 V y 1,5 A (≥ 8 V en U5) | pila de 9 V o adaptador de 7,5–12 V |
+| Costo por placa en LCSC | 11,73 USD | 6,44 USD |
+
+Se eliminaron el interruptor SW1 (la placa se apaga desconectando el jack), el
+MOSFET Q1, el supervisor de arranque, la ferrita, la medida de corriente y las
+dos compuertas lógicas.
 
 ## Control
 
-R4 y R6, de 620 kΩ, se conectan a +5 V y fijan el desplazamiento que crea la
-zona de parada. R3 y R5 se mantienen en 22 kΩ. R10 y R11, de 82 kΩ, están en
-paralelo con las LDR y limitan el modo común del LM358 en penumbra. Monte las
-resistencias de esta red con tolerancia del 1 %. Los finales de carrera
-KY-032 conservan su polaridad activa en bajo.
+- **Divisores de las LDR.** R1/R2 (100 kΩ) a +5 V; R10/R11 (82 kΩ) en paralelo
+  con cada LDR limitan la tensión a ≤ 2,3 V en penumbra, dentro del modo común
+  del LM393.
+- **Zona muerta.** R3/R5 (22 kΩ) en serie y R4/R6 (620 kΩ) a +5 V desplazan
+  unos 0,1 V las entradas no inversoras de U1. Con luz pareja ambas salidas
+  quedan en alto, las dos entradas del L293D quedan en 1 y el motor frena. El
+  motor gira solo si la diferencia entre las LDR supera ≈ ±0,12 V.
+- **Comparador.** U1 (LM393) tiene salidas de colector abierto con pull-up de
+  10 kΩ (R8/R9). Sus salidas, DRV_A y DRV_B, van directo a IN1/IN2 del L293D:
+  no hacen falta inversores ni compuertas AND.
+- **Finales de carrera.** D3 y D4 (1N4148) forman una AND de diodos: cuando un
+  KY-032 detecta el extremo (salida en bajo), lleva a 0 la entrada que mueve el
+  panel hacia ese extremo y el motor frena. Si se desconecta un KY-032, ese
+  final de carrera deja de bloquear, igual que en la maqueta original.
 
-Las compuertas U2C y U2D convierten los mandos existentes a la tabla de
-verdad del DRV8833. Cuando ambos mandos están inactivos, ambas entradas del
-puente quedan altas y el motor entra en freno. El puente B permanece
-inactivo. R12, de 0,22 Ω y 0,5 W, configura la limitación de corriente del
-puente A alrededor de 0,91 A nominales. La tolerancia del umbral interno
-explica el intervalo calculado de 0,72 a 1,10 A. [Hoja de datos del DRV8833](https://www.ti.com/lit/ds/symlink/drv8833.pdf)
+| Luz | DRV_A (IN1) | DRV_B (IN2) | Motor |
+| --- | --- | --- | --- |
+| LDR superior más iluminada | 1 (0 si KY_DN activo) | 0 | giro A (M+ positivo) |
+| LDR inferior más iluminada | 0 | 1 (0 si KY_UP activo) | giro B |
+| Dentro de la zona muerta | 1 | 1 | freno |
+
+Si el panel se mueve al revés respecto a la luz, invierta los dos cables del motor en J3.
 
 ## Alimentación
 
-Use **9 V DC, centro positivo**, con una fuente capaz de entregar **1,5 A**
-para el prototipo. SW1 gobierna la puerta del MOSFET Q1. D2 y Q1 conducen la
-alimentación hacia U5, un TSR 2-2450 de 5 V y 2 A. U5 alimenta el motor y, a
-través de FB1, los 5 V de lógica. U6 habilita el puente cuando la alimentación
-de lógica se estabiliza. La capacidad de una batería alcalina rectangular de
-9 V para sostener los arranques queda pendiente de medir. [TSR 2-2450](https://www.tracopower.com/int/model/tsr-2-2450) · [MCP100](https://www.microchip.com/en-us/product/MCP100)
+Jack J1 (5,5/2,1 mm, centro positivo) → D2 (1N4007) → VBAT. D2 protege contra
+la polaridad invertida y su caída de ≈ 0,9 V, sumada a la del L293D, deja el
+motor DG01D en ≈ 6 V con una pila de 9 V, su tensión máxima. U3 (L7805)
+genera los +5 V de la lógica, las LDR y los KY-032. C4 (100 µF) y C3 (100 nF)
+filtran VBAT; C5 (10 µF) estabiliza la salida del regulador.
+
+Con la pila completamente nueva (9,6 V) el motor recibe ≈ 6,3 V, un poco por
+encima de los 6 V del DG01D; como el seguidor mueve el motor a ratos, es
+aceptable. Un motor bloqueado consume ≈ 0,9–1,0 A: el L293D lo soporta como
+pico y tiene protección térmica, pero conviene no mantener el bloqueo.
 
 | Conector | Pines |
 | --- | --- |
-| J1 | Jack de 5,5 × 2,1 mm, centro positivo. |
-| J3 | 1 = M+, 2 = M−. Invierta los dos cables si el movimiento físico queda invertido respecto a la iluminación. |
+| J1 | Jack 5,5/2,1 mm (PJ-102A), centro positivo. |
+| J3 | 1 = M+, 2 = M−. |
 | J4 / J5 | 1 = señal LDR, 2 = GND. |
 | J6 / J7 | 1 = +5 V, 2 = GND, 3 = salida KY-032. |
 
-Seleccione C8 en cerámica X7R de 22 µF y 16 V nominales en 1206, con al menos 10 µF
-efectivos a 5 V. Una referencia de partida es el GRM31CZ71C226ME15L.
-[Hoja de datos de Murata](https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM31CZ71C226ME15-01.pdf)
+## Fabricación (JLCPCB)
 
-El DRV8833 debe ser la variante **PWP** con pad térmico.
-Los renders anteriores corresponden a la placa con L293D. La [lista LCSC](BOM/BOM_LCSC.csv)
-usa una copia local del catálogo y deja identificada la compra externa o sin cotizar.
-La comprobación física del motor, de la fuente y de la altura de los
-componentes nuevos en la carcasa sigue pendiente.
+Suba [`fabricacion/solar_follower_gerbers.zip`](fabricacion/solar_follower_gerbers.zip)
+con 2 capas, FR-4, 1,6 mm y cobre de 1 oz. El DRC con las reglas de JLCPCB
+([`solar_follower.kicad_dru`](solar_follower.kicad_dru)) da cero errores y cero
+conexiones pendientes, y la placa coincide con el esquemático. Quedan dos avisos
+`lib_footprint_mismatch` en J1 y J3 porque se quitó la serigrafía que caía sobre
+el borde.
+
+| Parámetro | Diseño | Mínimo JLCPCB |
+| --- | --- | --- |
+| Pistas | 0,35 mm señal, 0,8 mm +5 V/GND, 1,0 mm VBAT y motor | 0,10 mm |
+| Separación | 0,25–0,30 mm (planos de GND a 0,4 mm) | 0,10 mm |
+| Cobre al borde | 0,5 mm | 0,2 mm |
+| Taladro mínimo | 0,8 mm | 0,15 mm |
+| Serigrafía | texto ≥ 1,0 mm, líneas 0,15 mm | 1,0 / 0,15 mm |
+
+## Lista de compra
+
+La [lista de compra](BOM/BOM_LCSC.csv) incluye solo los componentes que se
+montan en la placa, con la cantidad de **una placa** en la columna `Quantity`.
+Las 19 líneas tienen existencias en LCSC (consulta del 12 de diciembre de 2026).
+Una placa cuesta **6,44 USD**. La columna `LCSC Min. Order` indica el pedido
+mínimo de cada código; al subir el archivo en [lcsc.com/bom](https://www.lcsc.com/bom)
+LCSC ajusta las cantidades y el pedido queda en 17,88 USD sin envío. Para
+actualizar precios y existencias, ejecute `python3 BOM/bom_lcsc.py --live` desde
+esta carpeta.
+
+El L293D de STMicroelectronics (3,31 USD) es la pieza más cara; la nota de su
+fila indica dos alternativas de LCSC más baratas. Las fotoresistencias, los
+módulos KY-032 y el motor DG01D se conectan fuera de la placa y no forman parte
+de este BOM.
+
+## Pendiente de comprobar en físico
+
+- El sentido de giro respecto a la luz con el montaje real (se corrige en J3).
+- La calibración de los KY-032 en la carcasa.
+- La altura de U3 (TO-220 vertical, ≈ 16 mm) bajo la tapa; el K7805 de la
+  revisión 3.2 medía 17,5 mm.

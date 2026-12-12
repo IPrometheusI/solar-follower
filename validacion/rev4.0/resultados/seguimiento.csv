@@ -1,0 +1,43 @@
+caso,tiempo_s,escenario,esperado,in1,in2,in_bajo_max_V,motor_V,motor_A,cumple
+nominal,0.12,LDR superior más iluminada,1,1,0,0.03,5.787,0.2443,True
+nominal,0.22,KY_DN detecta obstáculo,0,0,0,0.588,0.016,-0.0002,True
+nominal,0.252,KY_DN vuelve a liberar A,1,1,0,0.03,5.753,0.2557,True
+nominal,0.3,KY_DN desconectado: no bloquea,1,1,0,0.03,5.808,0.2452,True
+nominal,0.48,LDR iguales tras giro A,0,1,1,,0.0,-0.0,True
+nominal,0.65,Giro B con KY_DN todavía activo,-1,0,1,0.03,-5.787,-0.2443,True
+nominal,0.795,KY_UP detecta obstáculo,0,0,0,0.588,-0.001,0.0,True
+nominal,0.86,KY_UP vuelve a liberar B,-1,0,1,0.03,-5.787,-0.2443,True
+nominal,0.99,LDR iguales tras giro B,0,1,1,,-0.012,0.0001,True
+nominal,1.18,LDR inferior más iluminada,-1,0,1,0.03,-5.787,-0.2443,True
+nominal,1.265,KY_UP detecta obstáculo nuevamente,0,0,0,0.588,-0.011,0.0002,True
+nominal,1.345,KY_UP desconectado: no bloquea,-1,0,1,0.03,-5.808,-0.2452,True
+nominal,1.425,KY_DN activo y KY_UP desconectado,-1,0,1,0.03,-5.808,-0.2452,True
+nominal,1.62,Giro A con KY_UP todavía activo,1,1,0,0.03,5.787,0.2443,True
+desajuste_1,0.12,LDR superior más iluminada,1,1,0,0.03,5.787,0.2443,True
+desajuste_1,0.22,KY_DN detecta obstáculo,0,0,0,0.588,0.016,-0.0002,True
+desajuste_1,0.252,KY_DN vuelve a liberar A,1,1,0,0.03,5.753,0.2557,True
+desajuste_1,0.3,KY_DN desconectado: no bloquea,1,1,0,0.03,5.808,0.2452,True
+desajuste_1,0.48,LDR iguales tras giro A,0,1,1,,0.0,-0.0,True
+desajuste_1,0.65,Giro B con KY_DN todavía activo,-1,0,1,0.03,-5.787,-0.2443,True
+desajuste_1,0.795,KY_UP detecta obstáculo,0,0,0,0.588,-0.001,0.0,True
+desajuste_1,0.86,KY_UP vuelve a liberar B,-1,0,1,0.03,-5.787,-0.2443,True
+desajuste_1,0.99,LDR iguales tras giro B,0,1,1,,-0.011,0.0001,True
+desajuste_1,1.18,LDR inferior más iluminada,-1,0,1,0.03,-5.787,-0.2443,True
+desajuste_1,1.265,KY_UP detecta obstáculo nuevamente,0,0,0,0.588,-0.011,0.0002,True
+desajuste_1,1.345,KY_UP desconectado: no bloquea,-1,0,1,0.03,-5.808,-0.2452,True
+desajuste_1,1.425,KY_DN activo y KY_UP desconectado,-1,0,1,0.03,-5.808,-0.2452,True
+desajuste_1,1.62,Giro A con KY_UP todavía activo,1,1,0,0.03,5.787,0.2443,True
+desajuste_2,0.12,LDR superior más iluminada,1,1,0,0.03,5.787,0.2443,True
+desajuste_2,0.22,KY_DN detecta obstáculo,0,0,0,0.588,0.016,-0.0002,True
+desajuste_2,0.252,KY_DN vuelve a liberar A,1,1,0,0.03,5.753,0.2557,True
+desajuste_2,0.3,KY_DN desconectado: no bloquea,1,1,0,0.03,5.808,0.2452,True
+desajuste_2,0.48,LDR iguales tras giro A,0,1,1,,0.0,-0.0,True
+desajuste_2,0.65,Giro B con KY_DN todavía activo,-1,0,1,0.03,-5.787,-0.2443,True
+desajuste_2,0.795,KY_UP detecta obstáculo,0,0,0,0.588,-0.001,0.0,True
+desajuste_2,0.86,KY_UP vuelve a liberar B,-1,0,1,0.03,-5.787,-0.2443,True
+desajuste_2,0.99,LDR iguales tras giro B,0,1,1,,-0.012,0.0001,True
+desajuste_2,1.18,LDR inferior más iluminada,-1,0,1,0.03,-5.787,-0.2443,True
+desajuste_2,1.265,KY_UP detecta obstáculo nuevamente,0,0,0,0.588,-0.011,0.0002,True
+desajuste_2,1.345,KY_UP desconectado: no bloquea,-1,0,1,0.03,-5.808,-0.2452,True
+desajuste_2,1.425,KY_DN activo y KY_UP desconectado,-1,0,1,0.03,-5.808,-0.2452,True
+desajuste_2,1.62,Giro A con KY_UP todavía activo,1,1,0,0.03,5.787,0.2443,True

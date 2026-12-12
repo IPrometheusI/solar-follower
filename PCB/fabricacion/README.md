@@ -1,7 +1,6 @@
-# Archivos de fabricación de la revisión anterior
+# Archivos de fabricación · revisión 4.0
 
-El ZIP y la carpeta de Gerbers de este directorio corresponden a la PCB
-con L293D publicada en el commit `b4e8275`. La [revisión 3.2 de KiCad](../solar_follower.kicad_pro)
-tiene su propio esquemático, trazado y lista de materiales. La revisión 3.2
-queda pendiente de comprobación física antes de preparar su paquete de
-fabricación.
+`solar_follower_gerbers.zip` y la carpeta `gerbers/` corresponden a la
+[revisión 4.0](../README.md) de la placa. Se generaron desde
+`solar_follower.kicad_pcb` con KiCad 10 y pasan el DRC con las reglas de JLCPCB.
+Suba el ZIP a JLCPCB con 2 capas, FR-4, 1,6 mm y cobre de 1 oz.

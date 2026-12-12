@@ -1,0 +1,7 @@
+caso,fuente_V,fuente_ohm,rotor,vbat_min_V,logica_min_V,motor_final_V,motor_final_A,motor_pico_A,entrada_final_A
+pila_9V_1ohm_marcha,9,1,libre,7.114,4.997,5.787,0.244,0.878,0.318
+pila_9V_1ohm_bloqueo,9,1,bloqueado,7.044,4.997,3.956,0.879,0.902,0.953
+pila_nueva_9p6V_1ohm_marcha,9.6,1,libre,7.63,4.997,6.32,0.267,0.959,0.34
+pila_gastada_7V_3ohm_marcha,7,3,libre,4.606,2.902,3.613,0.153,0.569,0.225
+adaptador_9V_018ohm_marcha,9,0.18,libre,7.807,4.997,6.026,0.254,0.952,0.328
+adaptador_9V_018ohm_bloqueo,9,0.18,bloqueado,7.792,4.997,4.494,0.999,0.999,1.072

@@ -1,5 +1,9 @@
 # Revalidación SPICE · revisión 3.2
 
+Estos resultados corresponden a la versión inicial de la revisión 3.2 con
+TSR 2-2450 y MCP100. El [proyecto de PCB](../../PCB/README.md#alimentación)
+documenta la comprobación posterior con los sustitutos disponibles en LCSC.
+
 La revisión pasó **42 de 42 comprobaciones de seguimiento**. Recuperó la
 parada al igualar las LDR desde ambos sentidos, conservó los finales de
 carrera y limitó la corriente del puente en los ensayos nominales de

@@ -1,7 +1,8 @@
 # Validación SPICE del seguidor solar
 
-Este informe conserva el punto de partida con L293D. Los cambios de
-circuitería y los ensayos nuevos están en la [revalidación de la revisión 3.2](rev3.2/README.md).
+Este informe conserva el punto de partida con L293D. La [revisión 3.2](rev3.2/README.md)
+agregó la zona de parada y otra etapa de potencia, y la [revisión 4.0](rev4.0/README.md),
+que es la placa actual, simplifica el circuito y repite los ensayos.
 
 **Resultado.** La placa de revisión 2.0 pasó 12 de las 14 comprobaciones de seguimiento en ngspice 47. Los dos fallos se producen al volver al equilibrio de las LDR. El arranque y el bloqueo del motor excedieron la corriente nominal del L293D en varios escenarios. El circuito queda pendiente de validación por estos dos hallazgos y por el margen de modo común del LM358 en penumbra.
 

@@ -1,8 +1,10 @@
 # Implementación mecánica 3D del seguidor solar
 
-El ensamble y los renders integran la PCB con L293D del commit `b4e8275`. La
-[revisión 3.2](../PCB/README.md) conserva el contorno y los puntos de montaje.
-La altura de los componentes nuevos queda pendiente de comprobar en la carcasa.
+El ensamble y los renders de Fusion integran la PCB con L293D del commit `b4e8275`.
+La [revisión 4.0](../PCB/README.md) conserva el contorno, los agujeros H2/H3/H4 y la
+posición de J1, J3, J4–J7 y D1. `assets/solar_follower_pcb.step` ya corresponde a la
+revisión 4.0; el archivo `.f3d` y los STEP del ensamble deben reimportarlo en Fusion.
+La altura de U3 (L7805 en TO-220 vertical, ≈ 16 mm) queda por comprobar bajo la tapa.
 
 Diseño CAD paramétrico en Autodesk Fusion de la versión 2 del seguidor solar de
 un eje, pensado para impresión 3D (FDM) con fijaciones métricas M3 reales e

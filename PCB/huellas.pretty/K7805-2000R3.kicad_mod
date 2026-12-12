@@ -1,0 +1,189 @@
+(footprint "K7805-2000R3"
+(version 20260401)
+(generator pcbnew)
+	(layer "F.Cu")
+	(descr "YLPTEC K7805-2000R3, positive output, 2 A, straight pins, 2.54 mm pitch")
+	(tags "K7805 SIP-3 DC-DC")
+	(property "Reference" "REF**"
+		(at -2.35 -4.55 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "fd253eef-bd90-4abf-9862-51a2d457adb4")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "K7805-2000R3"
+		(at -2.35 9.62 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "6c2b4f53-dea9-4e4d-91b5-1b64c6ba6b2c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/06ea2024fc53108821a9233280dee56e.pdf?productCode=C18212380"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "90446c6d-237a-49c7-b678-9b2e395c6446")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "7d978e36-bdaa-41fa-9165-f0437ada2a07")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start 2.22 -3.28)
+		(end 2.22 8.36)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "aa4c4ee5-9685-4b6f-bdeb-3c181cfa080a")
+	)
+	(fp_line
+		(start -6.93 -3.28)
+		(end 2.22 -3.28)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "df53b09c-6c09-4d67-9b74-fbd93f540b18")
+	)
+	(fp_line
+		(start -6.93 -0.53)
+		(end -6.93 -3.28)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "bae5e5ed-80a6-4ee0-96bb-be2ed388e9f0")
+	)
+	(fp_line
+		(start 2.22 8.36)
+		(end -6.93 8.36)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "3e43b768-7208-491b-9591-3bada770a797")
+	)
+	(fp_line
+		(start -6.93 8.36)
+		(end -6.93 3.3)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "e787431b-7238-47d3-bfb8-7b479460b685")
+	)
+	(fp_poly
+		(pts
+			(xy -6.93 0) (xy -7.28 0.34) (xy -7.28 -0.34)
+		)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "95ade20b-baa9-4eaa-8f55-8b6828132ec8")
+	)
+	(fp_rect
+		(start -7.1 -3.46)
+		(end 2.4 8.54)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "a1e331f1-b0f3-43a1-9e45-387de1c375d1")
+	)
+	(fp_poly
+		(pts
+			(xy -5.85 -3.21) (xy 2.15 -3.21) (xy 2.15 8.29) (xy -6.85 8.29) (xy -6.85 -2.21)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "428dc58c-6bc2-4ca7-a1fe-eee3fccee5c6")
+	)
+	(fp_text user "${REFERENCE}"
+		(at -2.35 2.54 0)
+		(layer "F.Fab")
+		(uuid "692834c4-5dd2-404b-a9f3-99a123289b13")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" thru_hole roundrect
+		(at 0 0 0)
+		(size 1.9 1.9)
+		(drill 1.2)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(roundrect_rratio 0.147059)
+		(uuid "a15cbdf3-0d36-45a4-8900-d9286d7abd28")
+	)
+	(pad "2" thru_hole circle
+		(at 0 2.54 0)
+		(size 1.9 1.9)
+		(drill 1.2)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "e83013b8-d786-42dc-a8d0-cf90fd38b98f")
+	)
+	(pad "3" thru_hole circle
+		(at 0 5.08 0)
+		(size 1.9 1.9)
+		(drill 1.2)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "8aaab988-bfc1-4dbe-8a51-a3f3b34f6531")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/modelos_3d/C18212380_K7805-2000R3.step"
+		(offset
+			(xyz -2.218 -2.54 7.155)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 90)
+		)
+	)
+)
