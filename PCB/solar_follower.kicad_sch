@@ -6,11 +6,11 @@
 	(paper "A4")
 	(title_block
 		(title "Solar Follower - Control y accionamiento")
-		(date "2026-12-12")
-		(rev "4.0")
+		(date "2026-12-22")
+		(rev "4.1")
 		(company "Tecnológico de Costa Rica - Escuela de Ingeniería Electrónica")
-		(comment 1 "Rev 4.0 simplificada: LM393 + AND de diodos + L293D + L7805, todo THT")
-		(comment 2 "Zona muerta y modo común tomados de la rev 3.2 validada en ngspice")
+		(comment 1 "Rev 4.1: divisores para linterna de celular y R12 en serie con el motor")
+		(comment 2 "Valores elegidos y verificados en lazo cerrado con ngspice (validacion/rev4.1)")
 	)
 	(lib_symbols
 		(symbol "Connector:Barrel_Jack_Switch"
@@ -3686,6 +3686,85 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 229.87 105.41 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "659c4c5c-0605-430d-8494-bf5d53437c9c")
+		(property "Reference" "R12"
+			(at 229.87 102.87 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10R 2W"
+			(at 229.87 107.95 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0411_L9.9mm_D3.6mm_P5.08mm_Vertical"
+			(at 229.87 107.188 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 229.87 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 229.87 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "70c50c5a-5111-4fd5-9bc7-0bf22aeaf1d6")
+		)
+		(pin "2"
+			(uuid "d03e895d-9d93-403e-b53f-491ae7cde7f2")
+		)
+		(instances
+			(project "solar_follower"
+				(path "/40f579a3-58ae-4726-bf99-c37786313334"
+					(reference "R12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:LED")
 		(at 129.54 45.72 90)
 		(unit 1)
@@ -4107,7 +4186,7 @@
 				)
 			)
 		)
-		(property "Value" "100k"
+		(property "Value" "1.8k"
 			(at 50.920 81.280 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4186,7 +4265,7 @@
 				)
 			)
 		)
-		(property "Value" "82k"
+		(property "Value" "1.8k"
 			(at 60.530 101.600 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4265,7 +4344,7 @@
 				)
 			)
 		)
-		(property "Value" "100k"
+		(property "Value" "1.8k"
 			(at 50.920 120.650 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4344,7 +4423,7 @@
 				)
 			)
 		)
-		(property "Value" "82k"
+		(property "Value" "1.8k"
 			(at 60.530 140.970 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4423,7 +4502,7 @@
 				)
 			)
 		)
-		(property "Value" "22k"
+		(property "Value" "47k"
 			(at 74.930 90.170 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4581,7 +4660,7 @@
 				)
 			)
 		)
-		(property "Value" "22k"
+		(property "Value" "47k"
 			(at 74.930 129.540 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5855,6 +5934,36 @@
 			)
 		)
 	)
+	(wire
+		(pts
+			(xy 223.52 105.41) (xy 226.06 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f930703f-4f9b-495b-8f79-5ca00c8d56c0")
+	)
+	(wire
+		(pts
+			(xy 233.68 105.41) (xy 243.84 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fe782bae-dd06-46fd-a2c7-2b241022d876")
+	)
+	(label "MOT_A"
+		(at 223.52 105.41 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a5734e77-1dff-487c-b67c-1c5fa3b6dae4")
+	)
 	(label "BAT_IN"
 		(at 27.94 30.48 0)
 		(effects
@@ -6585,7 +6694,7 @@
 		)
 		(uuid "9a31b587-0cc7-4e10-9f2b-30bc91e2e310")
 	)
-	(label "MOT_A"
+	(label "MOT_M"
 		(at 243.84 105.41 180)
 		(effects
 			(font
@@ -7601,7 +7710,7 @@
 		)
 		(uuid "32b5f065-4ced-4fec-a844-342a2a28804e")
 	)
-	(text "NOTAS DE DISEÑO · rev 4.0 (simplificada)\n1) Zona muerta: R4/R6 (620k a +5V) desplazan ≈0,1 V las entradas + de U1.\n   Con luz pareja ambas salidas quedan en alto y el L293D frena (IN1 = IN2 = 1).\n2) R10/R11 (82k) en paralelo con las LDR mantienen las entradas de U1\n   dentro de su modo común en penumbra (<= 2,3 V).\n3) U1 LM393 tiene salidas de colector abierto: R8/R9 (10k) son los pull-up\n   y DRV_A/DRV_B van directo a las entradas del L293D.\n4) Finales de carrera con AND de diodos (D3/D4): un KY-032 en bajo fuerza a 0\n   la entrada que mueve el panel hacia ese extremo. Un KY desconectado no bloquea.\n5) Alimentación: jack 9 V -> D2 1N4007 (polaridad invertida y ≈0,9 V de caída)\n   -> VBAT. VBAT alimenta el motor por el L293D (≈6 V en el DG01D) y\n   U3 L7805 entrega +5 V a la lógica. Se apaga desconectando el jack."
+	(text "NOTAS DE DISEÑO · rev 4.1\n1) Zona muerta: R3/R5 (47k) y R4/R6 (620k a +5V) desplazan 0,18-0,35 V las entradas + de U1.\n   Con luz pareja ambas salidas quedan en alto y el L293D frena (IN1 = IN2 = 1).\n2) R1/R2 y R10/R11 (1,8k) centran los divisores para usar una linterna de celular en\n   interiores. R10/R11, en paralelo con las LDR, mantienen las entradas de U1\n   dentro de su modo común en oscuridad (<= 2,7 V).\n3) U1 LM393 tiene salidas de colector abierto: R8/R9 (10k) son los pull-up\n   y DRV_A/DRV_B van directo a las entradas del L293D.\n4) Finales de carrera con AND de diodos (D3/D4): un KY-032 en bajo fuerza a 0\n   la entrada que mueve el panel hacia ese extremo. Un KY desconectado no bloquea.\n5) Alimentación: jack 9 V -> D2 1N4007 (polaridad invertida y ≈0,9 V de caída)\n   -> VBAT. VBAT alimenta el motor por el L293D y\n   U3 L7805 entrega +5 V a la lógica. Se apaga desconectando el jack.\n6) R12 (10R 2W) en serie con el motor reduce la velocidad para que el panel no\n   oscile y limita la corriente de bloqueo por debajo de 0,6 A."
 		(exclude_from_sim no)
 		(at 177.8 20.32 0)
 		(effects

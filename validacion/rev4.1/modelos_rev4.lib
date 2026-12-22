@@ -1,0 +1,23 @@
+* Modelos propios de la revisión 4.0. Los del motor, el L293D y el KY-032
+* están en ../modelos.lib (revisión 3.1).
+.model Rect4007 D(Is=3n N=1.9 Rs=.05 Cjo=15p Bv=1000 Ibv=5u)
+.model Senal4148 D(Is=2.5n N=1.75 Rs=.6 Cjo=4p Bv=100 Ibv=100n)
+.model SalidaOC SW(Ron=60 Roff=1e9 Vt=.5 Vh=.05)
+
+.subckt LM393_OC vp vm out vcc params: vos=0
+* Comparador de colector abierto: el transistor de salida conduce cuando
+* v(+) < v(-). Corriente de polarización de entradas PNP, 25 nA típicos.
+Ip vcc vp 25n
+Im vcc vm 25n
+Bctl ctl 0 V={estado(-(v(vp,vm)+vos)*1000,0)*estado(v(vcc),2)}
+Rctl ctl ctlf 1k
+Cctl ctlf 0 300p
+Ssal out 0 ctlf 0 SalidaOC
+Bconsumo vcc 0 I={.0004*estado(v(vcc),2)}
+.ends
+
+.subckt L7805_APROX vin vout params: drop=1.7 vref=5
+* Regulador lineal con dropout fijo, consumo propio de 5 mA y sin lazo.
+Bpaso vin vout I={max(0,min(1.5,(min(vref,v(vin)-drop)-v(vout))/.05))}
+Biq vin 0 I={.005*estado(v(vin),1.5)}
+.ends

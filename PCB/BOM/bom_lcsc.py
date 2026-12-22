@@ -35,7 +35,7 @@ CSV = os.path.join(HERE, "BOM_LCSC.csv")
 DB = os.environ.get("JLCPCB_DB", os.path.expanduser("~/Library/Application Support/kicad-mcp/jlcpcb_parts.db"))
 KICAD_CLI = os.environ.get("KICAD_CLI", "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli")
 
-# Valor en el esquemático -> (código LCSC, nota). Revisión 4.0: todo through-hole.
+# Valor en el esquemático -> (código LCSC, nota). Revisión 4.1: todo through-hole.
 PARTES = {
     "100nF": ("C1625073", "Vishay K104K15X7RF5UL2, X7R 50 V, patas a 2,5 mm"),
     "100uF 25V": ("C4155448", "Vishay, D6,3 x 12,5 mm, patas a 2,5 mm; entrada del L7805 y VS del L293D"),
@@ -49,9 +49,9 @@ PARTES = {
     "LDR_DN": ("C492401", "Header macho 1x2, 2,54 mm"),
     "KY032_UP": ("C49257", "Header macho 1x3, 2,54 mm"),
     "KY032_DN": ("C49257", "Header macho 1x3, 2,54 mm"),
-    "100k": ("C1370651", "YAGEO MFR-25, película metálica, 1 %, 1/4 W"),
-    "82k": ("C173048", "YAGEO MFR-25 1 %, 1/4 W"),
-    "22k": ("C172986", "YAGEO MFR-25 1 %, 1/4 W"),
+    "1.8k": ("C172980", "YAGEO MFR-25 1 %, 1/4 W; divisores de las LDR"),
+    "47k": ("C173021", "YAGEO MFR-25 1 %, 1/4 W; zona muerta"),
+    "10R 2W": ("C3442431", "YAGEO FMP200JR-52-10R, 2 W; en serie con el motor. Se monta en vertical, separada 1 mm de la placa"),
     "620k": ("C1370945", "YAGEO MFR-25 1 %, 1/4 W"),
     "10k": ("C172967", "YAGEO MFR-25 1 %, 1/4 W; pull-up de las salidas del LM393"),
     "1k": ("C1364484", "YAGEO MFR-25 1 %, 1/4 W; R7 se monta en vertical"),

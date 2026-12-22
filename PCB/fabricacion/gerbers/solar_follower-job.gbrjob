@@ -5,13 +5,13 @@
       "Application": "Pcbnew",
       "Version": "10.0.8"
     },
-    "CreationDate": "2026-12-12T01:26:58-06:00"
+    "CreationDate": "2026-12-22T02:37:12-06:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
       "Name": "solar_follower",
       "GUID": "736f6c61-725f-4666-9f6c-6c6f7765722e",
-      "Revision": "rev?"
+      "Revision": "4.1"
     },
     "Size": {
       "X": 76.6,

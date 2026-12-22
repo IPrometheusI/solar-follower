@@ -1,0 +1,66 @@
+Lazo cerrado: linterna de celular, panel con aletas, LDR, placa y motor, rev 4.1
+.include parametros.inc
+.include ../modelos.lib
+.include modelos_rev4.lib
+.include placa.inc
+* dl: distancia de la linterna (m); il: intensidad (cd); amb: luz ambiente (lx)
+* r10l: LDR a 10 lx (Ohm); jp: inercia en el eje (kg m2); tf: friccion (N m)
+.param dl=.2 il=31.5 amb=100 r10l=12650 jp=4e-4 tf=.0735 voc=9 rbat=1
+* desap: razon entre la LDR inferior y la superior con la misma luz
+.param desap=1
+.param rad={3.14159265/180} kt=.387
+Vbat fuente 0 {voc}
+Rbat fuente bat_in {rbat}
+* Angulo de la linterna (grados)
+Vobj obj 0 PWL(0 20 .8 20 .801 -20 1.6 -20 1.601 5 2.4 5)
+* Posicion de la linterna en el marco del panel (mm)
+Bx x 0 V={1000*dl*sin((v(obj)-v(phi))*rad)}
+Bh h 0 V={max(20,1000*dl*cos((v(obj)-v(phi))*rad))}
+* Borde de la sombra de cada aleta: 8 mm de alto, cara exterior a 60,6 mm
+Bsu su 0 V={60.6+8*(60.6-v(x))/(v(h)-8)}
+Bsd sd 0 V={60.6+8*(60.6+v(x))/(v(h)-8)}
+* Iluminancia en las LDR, a +-64,5 mm y con 4,3 mm de diametro activo
+Beu eu 0 V={amb+1e6*il*v(h)/((v(x)-64.5)^2+v(h)^2)^1.5*(1-min(1,max(0,(v(su)-62.35)/4.3)))}
+Bed ed 0 V={amb+1e6*il*v(h)/((v(x)+64.5)^2+v(h)^2)^1.5*(1-min(1,max(0,(v(sd)-62.35)/4.3)))}
+* Respuesta de la LDR: 20 ms al subir y 30 ms al bajar la luz
+Bfu 0 euf I={(v(eu)-v(euf))/(v(eu)>v(euf) ? 20 : 30)}
+Cfu euf 0 1m
+Rfu euf 0 1g
+Bfd 0 edf I={(v(ed)-v(edf))/(v(ed)>v(edf) ? 20 : 30)}
+Cfd edf 0 1m
+Rfd edf 0 1g
+.ic v(euf)={amb} v(edf)={amb} v(phi)=0 v(w)=0
+RLDR_UP ldr_up 0 R={r10l*(max(v(euf),.01)/10)^-.7}
+RLDR_DN ldr_dn 0 R={desap*r10l*(max(v(edf),.01)/10)^-.7}
+* Finales de carrera ajustados a +-lim grados
+* Los KY-032 se calibran para disparar a 22 grados: el panel recorre hasta 15 mas.
+.param lim=22
+Bkd kdo 0 V={1-estado(v(phi),lim)}
+Bku kuo 0 V={1-estado(-v(phi),lim)}
+Vcon con 0 1
+XJ6 kuo con ky_up v5 KY032
+XJ7 kdo con ky_dn v5 KY032
+* Motor DG01D: inducido, fem, inercia, friccion y peso del panel (77 g a 25,5 mm)
+Vs mot_m ma 0
+Rarm ma mb 4.5
+Larm mb mc .5m
+Bfem mc mot_b V={kt*v(w)}
+Bw 0 w I={kt*i(Vs)+.0193*sin(v(phi)*rad)-tf*tanh(v(w)/.05)}
+Cw w 0 {jp}
+Rw w 0 1g
+Bphi 0 phi I={v(w)/rad}
+Cphi phi 0 1
+Rphi phi 0 1g
+.nodeset v(v5)=4.99 v(vbat)=8
+.options cshunt=10p method=gear reltol=1e-3 abstol=1u vntol=10u itl4=100
+.control
+set wr_vecnames
+set wr_singlescale
+tran 500u 2.4 0 100u
+let motor_v = v(mot_m,mot_b)
+let motor_a = i(vs)
+linearize v(obj) v(phi) v(w) v(eu) v(ed) v(ldr_up) v(ldr_dn) v(drv_a) v(drv_b) motor_v motor_a
+wrdata resultados/lazo.dat v(obj) v(phi) v(w) v(eu) v(ed) v(ldr_up) v(ldr_dn) v(drv_a) v(drv_b) motor_v motor_a
+quit
+.endc
+.end

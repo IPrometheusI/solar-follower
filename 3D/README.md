@@ -1,9 +1,10 @@
 # Implementación mecánica 3D del seguidor solar
 
 El ensamble y los renders de Fusion integran la PCB con L293D del commit `b4e8275`.
-La [revisión 4.0](../PCB/README.md) conserva el contorno, los agujeros H2/H3/H4 y la
-posición de J1, J3, J4–J7 y D1. `assets/solar_follower_pcb.step` ya corresponde a la
-revisión 4.0; el archivo `.f3d` y los STEP del ensamble deben reimportarlo en Fusion.
+La [revisión 4.1](../PCB/README.md) conserva el contorno, los agujeros H2/H3/H4 y la
+posición de J1, J3, J4–J7 y D1. `assets/solar_follower_pcb.step` corresponde a la
+revisión 4.0, sin la resistencia vertical R12 que añade la 4.1; el archivo `.f3d` y los
+STEP del ensamble todavía llevan la placa de `b4e8275`.
 La altura de U3 (L7805 en TO-220 vertical, ≈ 16 mm) queda por comprobar bajo la tapa.
 
 Diseño CAD paramétrico en Autodesk Fusion de la versión 2 del seguidor solar de
@@ -134,6 +135,7 @@ Todas las fijaciones del ensamble provienen de la biblioteca local de Astra3D
    alineando el barrel jack `J1` con el recorte lateral izquierdo.
 4. Atornillar los dos módulos **`KY-032`** a sus postes verticales con 2
    tornillos `M3×6 Botón` (LEDs IR hacia arriba y potenciómetros hacia afuera).
+   Calíbrelos para que disparen a 22° de inclinación del panel.
 5. Insertar el motor **`DG01D`** en `03_Torre_Motor_DG01D`, colocar las 2
    tuercas M3 en sus cajas hexagonales traseras y apretar con 2 tornillos
    `M3×25 Allen`.

@@ -1,10 +1,13 @@
 # Validación SPICE · revisión 4.0 (simplificada)
 
+> La placa actual es la [revisión 4.1](../rev4.1/README.md). Este informe conserva los
+> resultados de la 4.0.
+
 La revisión 4.0 reemplaza el LM358, las compuertas 74HCT, el DRV8833 y la fuente
 conmutada de la [revisión 3.2](../rev3.2/README.md) por un LM393 de colector
 abierto, una AND de diodos para los finales de carrera, el L293D y un L7805. Este
 banco repite en ngspice 47 los mismos ensayos de seguimiento de la 3.2 sobre el
-[esquemático de la revisión 4.0](../../PCB/solar_follower.kicad_sch).
+[esquemático de la revisión 4.0](https://github.com/IPrometheusI/solar-follower/blob/ed685e2/PCB/solar_follower.kicad_sch).
 
 **Resultado.** El circuito pasó **42 de 42 comprobaciones de seguimiento**,
 mantuvo la zona muerta de ±0,12 V de la revisión 3.2, conservó el modo común del
