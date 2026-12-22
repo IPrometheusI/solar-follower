@@ -17,7 +17,7 @@ Se usan los 14 instantes de la revisión 3.2 en tres combinaciones: valores
 nominales y dos desajustes de la red (resistencias al 1 % y ±9 mV de offset del
 LM393). Cambian las expectativas de los tres casos con un KY-032 desconectado:
 en la revisión 4.0 un sensor desconectado deja de bloquear, igual que en la
-maqueta original.
+maqueta de la versión 1.
 
 | Condición | Resultado |
 | --- | --- |

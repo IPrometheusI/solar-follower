@@ -1,9 +1,11 @@
 # PCB del seguidor solar · revisión 4.0
 
-Proyecto KiCad 10 de la placa de control y accionamiento del seguidor solar. La
-revisión 4.0 vuelve a la sencillez de la maqueta original: **tres integrados,
-todo through-hole y alimentación con una pila de 9 V**, y conserva las dos
-correcciones de la revisión 3.2 que sí hacían falta (zona muerta y modo común).
+Proyecto KiCad 10 de la placa de control y accionamiento de la
+[versión 2 del seguidor solar](../README.md#versión-2-control-analógico-en-pcb).
+La revisión 4.0 elimina las compuertas lógicas que usaban la versión 1 y las
+revisiones anteriores de la placa: el control es analógico, con **tres
+integrados, todo through-hole y alimentación con una pila de 9 V**. Conserva las
+dos correcciones de la revisión 3.2 que sí hacían falta (zona muerta y modo común).
 La placa mantiene el contorno de **76,5 × 48 mm**, los agujeros H2/H3/H4 y la
 posición de J1, J3, J4–J7 y D1, de modo que sigue encajando en la
 [carcasa 3D](../3D/README.md).
@@ -59,7 +61,7 @@ dos compuertas lógicas.
 - **Finales de carrera.** D3 y D4 (1N4148) forman una AND de diodos: cuando un
   KY-032 detecta el extremo (salida en bajo), lleva a 0 la entrada que mueve el
   panel hacia ese extremo y el motor frena. Si se desconecta un KY-032, ese
-  final de carrera deja de bloquear, igual que en la maqueta original.
+  final de carrera deja de bloquear, igual que en la maqueta de la versión 1.
 
 | Luz | DRV_A (IN1) | DRV_B (IN2) | Motor |
 | --- | --- | --- | --- |

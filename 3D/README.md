@@ -35,7 +35,7 @@ y pads dorados), el motorreductor `DG01D` y los dos finales de carrera ópticos
   </tr>
 </table>
 
-## Mejoras respecto a la maqueta original
+## Mejoras respecto a la maqueta de la versión 1
 
 - **Chasis simétrico en T sin espacio de batería interna:** al exponerse el
   conector barrel jack `J1` hacia el exterior en el costado izquierdo de la

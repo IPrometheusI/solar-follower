@@ -2,108 +2,116 @@
 
 # Solar Follower
 
-Sistema de seguimiento solar de un eje con control analógico y digital.
-El proyecto incluye la maqueta original, simulada en Proteus y validada
-físicamente, y el diseño de la PCB rev. 4.0 con su ensamble en Autodesk Fusion.
-
-![Proteus](https://img.shields.io/badge/simulación-Proteus-1f6feb)
-![Control](https://img.shields.io/badge/control-analógico%20%2B%20digital-e16737)
-![PCB rev. 4.0](https://img.shields.io/badge/PCB-rev.%204.0-success)
+Seguidor solar de un eje que orienta un panel hacia la luz sin microcontrolador.
+El repositorio reúne dos versiones del proyecto.
 
 <table>
   <tr>
+    <th align="center" width="50%">Versión 1</th>
+    <th align="center" width="50%">Versión 2 (actual)</th>
+  </tr>
+  <tr>
     <td align="center" width="50%">
-      <img src="docs/images/ensamble_fusion.png" alt="Ensamble del seguidor solar con el panel y la PCB dentro de la carcasa" width="420"><br>
-      <sub>Ensamble en Autodesk Fusion</sub>
+      <img src="docs/images/Maqueta0.jpg" alt="Maqueta física de la versión 1 sobre la mesa del laboratorio" width="420"><br>
+      <sub>Compuertas lógicas, protoboard y maqueta hecha a mano</sub>
     </td>
     <td align="center" width="50%">
-      <img src="docs/images/pcb_rev4_kicad.png" alt="Vista 3D de la PCB rev. 4.0 con sus componentes y conectores" width="420"><br>
-      <sub>PCB rev. 4.0 en KiCad</sub>
+      <img src="docs/images/ensamble_fusion.png" alt="Ensamble 3D de la versión 2 con el panel y la PCB dentro de la carcasa" width="420"><br>
+      <sub>Control analógico, PCB y carcasa diseñada en 3D</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <a href="#versión-1-prototipo-en-protoboard"><b>Ver versión 1</b></a> ·
+      <a href="Panel_Solar_Omega.pdf">Paper</a> ·
+      <a href="Solar_Omega.pdsprj">Proteus</a>
+    </td>
+    <td align="center" width="50%">
+      <a href="#versión-2-control-analógico-en-pcb"><b>Ver versión 2</b></a> ·
+      <a href="PCB/README.md">PCB</a> ·
+      <a href="3D/README.md">Diseño 3D</a>
     </td>
   </tr>
 </table>
 
-**[Diseño 3D](3D/README.md)** ·
-**[Diseño de la PCB](PCB/README.md)** ·
-**[Simulación en Proteus](Solar_Omega.pdsprj)** ·
-**[Paper](Panel_Solar_Omega.pdf)**
-
 </div>
 
-## Descripción
+## Principio de funcionamiento
 
-Este proyecto desarrolla un sistema capaz de orientar automáticamente un panel
-solar hacia la fuente de mayor luminosidad. Dos fotoresistencias detectan el
-desequilibrio de luz, una etapa de comparación convierte esa diferencia en
-señales lógicas y un puente H L293D controla la dirección de giro del motor.
+Las dos versiones siguen la luz de la misma manera:
 
-Dos sensores infrarrojos KY-032 funcionan como finales de carrera y detienen el
-movimiento cuando el panel alcanza alguno de sus límites mecánicos. El sistema
-combina procesamiento analógico, lógica combinacional y accionamiento de
-potencia sin depender de un microcontrolador.
+1. Dos fotoresistencias, una en cada extremo del panel, miden la iluminación.
+2. Dos comparadores determinan cuál de ellas recibe más luz.
+3. Un puente H L293D gira el motor DC hacia ese lado y lo detiene al equilibrarse
+   las mediciones.
+4. Dos sensores infrarrojos KY-032 actúan como finales de carrera y bloquean el
+   giro en los extremos del recorrido.
 
-## Funcionamiento
+Lo que cambia es cómo se conectan los comparadores y los finales de carrera con
+el puente H, y cómo está construido el equipo.
 
-1. Las fotoresistencias miden la iluminación recibida en ambos extremos.
-2. Los comparadores determinan cuál sensor recibe más luz.
-3. La lógica digital selecciona la dirección de movimiento.
-4. El L293D acciona el motor DC hasta equilibrar ambas mediciones.
-5. Los sensores KY-032 bloquean el movimiento en los extremos del recorrido.
+## Diferencias entre versiones
 
-## Arquitectura de control
+| | Versión 1 | Versión 2 |
+| --- | --- | --- |
+| Control | Analógico y digital: comparadores y compuertas NOT y AND | Analógico, sin compuertas lógicas |
+| Comparador | LM358P | LM393 |
+| Finales de carrera | Compuertas AND sobre los habilitadores del L293D | Diodos 1N4148 sobre las entradas del L293D |
+| Parada con luz pareja | Divisor de tensión de 2 V en la entrada del comparador | Zona muerta de ≈ ±0,12 V |
+| Montaje del circuito | Protoboard | PCB de 76,5 × 48 mm, componentes through-hole |
+| Mecánica | Maqueta de acrílico cortado a láser, ensamblada a mano | Carcasa y soportes para impresión 3D, diseñados en Autodesk Fusion |
+| Motor | GM25-370CA | DG01D |
+| Alimentación | Fuente de laboratorio | Pila de 9 V o adaptador de 7,5–12 V |
+| Simulación | Proteus | ngspice |
+| Estado | Construida y probada | Diseñada y simulada; falta probarla en físico |
+| Documentación | [Paper](Panel_Solar_Omega.pdf) | [PCB](PCB/README.md), [3D](3D/README.md) y [validación](validacion/rev4.0/README.md) |
+
+## Versión 1: prototipo en protoboard
+
+Es el diseño original y el que describe el [paper](Panel_Solar_Omega.pdf). Las
+salidas de los comparadores pasan por una etapa de lógica combinacional, obtenida
+de una tabla de verdad, que decide el sentido de giro.
+
+### Arquitectura
 
 <p align="center">
-  <img src="docs/images/BLOCK2.png" alt="Diagrama de bloques del seguidor solar" width="470"><br>
+  <img src="docs/images/BLOCK2.png" alt="Diagrama de bloques de la versión 1" width="470"><br>
   <sub>Flujo de información desde las fotoresistencias hasta el motor.</sub>
 </p>
 
-## Diseño electrónico
+### Circuito
 
-La [PCB de revisión 4.0](PCB/README.md) conserva la sencillez del diseño original
-(LM393, L293D y L7805, todo through-hole y alimentado con una pila de 9 V) y agrega
-una zona de parada, con [validación en ngspice](validacion/rev4.0/README.md).
-
-El circuito fue diseñado y simulado en Proteus. La etapa lógica combina las
-salidas de los comparadores con los sensores de fin de carrera antes de
-habilitar el puente H.
+Cada salida de los comparadores entra a una compuerta NOT. Una compuerta AND la
+combina con el sensor KY-032 de ese lado y activa el habilitador correspondiente
+del L293D.
 
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="docs/images/Control_Digital.png" alt="Control digital del sistema" width="390"><br>
-      <sub>Lógica digital de control</sub>
+      <img src="docs/images/Control_Digital.png" alt="Etapa de control con compuertas NOT y AND" width="390"><br>
+      <sub>Lógica de control con compuertas NOT y AND</sub>
     </td>
     <td align="center" width="50%">
-      <img src="docs/images/Schematic.png" alt="Esquemático completo en Proteus" width="390"><br>
+      <img src="docs/images/Schematic.png" alt="Esquemático completo de la versión 1 en Proteus" width="390"><br>
       <sub>Esquemático completo en Proteus</sub>
     </td>
   </tr>
 </table>
 
 <p align="center">
-  <img src="docs/images/Circuito.jpg" alt="Implementación física del circuito" width="720"><br>
-  <sub>Implementación física del circuito de control y accionamiento.</sub>
+  <img src="docs/images/Circuito.jpg" alt="Circuito de la versión 1 montado en protoboard" width="720"><br>
+  <sub>Circuito montado en protoboard.</sub>
 </p>
 
-## Diseño mecánico
+### Maqueta
 
-El [ensamble en Autodesk Fusion](3D/README.md) integra la carcasa, el panel, el
-motorreductor y los sensores de fin de carrera. La documentación incluye los
-archivos CAD y las piezas para impresión 3D.
-
-La maqueta original utiliza una base y soportes fabricados a partir de las dimensiones
-definidas durante el diseño. El conjunto permite variar el ángulo del panel
-mediante un motorreductor DC.
-
-<p align="center">
-  <img src="docs/images/Maqueta0.jpg" alt="Maqueta física original del seguidor solar" width="720"><br>
-  <sub>Maqueta física original.</sub>
-</p>
+La base y los soportes se cortaron a láser en acrílico con las dimensiones de
+estos bocetos y se ensamblaron a mano.
 
 <table>
   <tr>
     <td align="center" width="34%">
-      <img src="docs/images/Maqueta1.jpg" alt="Diseño general de la maqueta" width="270"><br>
+      <img src="docs/images/Maqueta1.jpg" alt="Boceto general de la maqueta" width="270"><br>
       <sub>Diseño general</sub>
     </td>
     <td align="center" width="33%">
@@ -117,10 +125,10 @@ mediante un motorreductor DC.
   </tr>
 </table>
 
-## Validación en Proteus
+### Simulación en Proteus
 
-La simulación contempla los dos sentidos de giro, el equilibrio de iluminación
-y el bloqueo producido por un sensor de fin de carrera.
+Abra [`Solar_Omega.pdsprj`](Solar_Omega.pdsprj) en Proteus Design Suite y use los
+controles de luminosidad y los sensores digitales para reproducir estos casos:
 
 <table>
   <tr>
@@ -145,19 +153,62 @@ y el bloqueo producido por un sensor de fin de carrera.
   </tr>
 </table>
 
-## Simulación
+### Paper
 
-La simulación completa se encuentra en
-[`Solar_Omega.pdsprj`](Solar_Omega.pdsprj). Para ejecutarla, abra el archivo en
-Proteus Design Suite y utilice los controles de luminosidad y los sensores
-digitales para reproducir los distintos estados del sistema.
-
-## Paper
-
-El informe técnico compilado está disponible en
-[`Panel_Solar_Omega.pdf`](Panel_Solar_Omega.pdf). Incluye el marco teórico, la
-tabla de verdad, el diseño electrónico, las pruebas de simulación y la
+[`Panel_Solar_Omega.pdf`](Panel_Solar_Omega.pdf) documenta solo la versión 1:
+marco teórico, tabla de verdad, diseño electrónico, pruebas de simulación y
 construcción de la maqueta.
+
+## Versión 2: control analógico en PCB
+
+Es un rediseño completo de la electrónica y la mecánica. No aparece en el paper;
+su documentación está en las carpetas [`PCB`](PCB/README.md),
+[`3D`](3D/README.md) y [`validacion`](validacion/README.md).
+
+### Circuito y PCB
+
+Las salidas del LM393 van directo a las entradas del L293D, sin compuertas
+lógicas. Una red de resistencias crea la zona muerta que frena el motor con luz
+pareja, y dos diodos permiten que cada KY-032 bloquee su sentido de giro. Un
+L7805 genera los 5 V.
+
+<p align="center">
+  <img src="docs/images/pcb_rev4_kicad.png" alt="Vista 3D de la PCB rev. 4.0 con sus componentes y conectores" width="620"><br>
+  <sub>PCB rev. 4.0 en KiCad.</sub>
+</p>
+
+La placa actual es la **revisión 4.0**. Las revisiones 2.0 y 3.2 fueron pasos
+previos de esta misma versión y todavía usaban compuertas lógicas.
+
+- [Documentación de la PCB](PCB/README.md)
+- [Esquemático en PDF](PCB/docs/esquematico.pdf)
+- [Gerbers para fabricar](PCB/fabricacion/README.md)
+- [Lista de compra](PCB/BOM/BOM_LCSC.csv)
+
+### Diseño 3D
+
+El [ensamble en Autodesk Fusion](3D/README.md) integra la carcasa, la PCB, el
+panel, el motorreductor y los finales de carrera, con un recorrido de ±40°. La
+carpeta incluye el archivo nativo, los STEP, los STL y las instrucciones de
+impresión y armado.
+
+### Validación en ngspice
+
+La revisión 4.0 pasó 42 de 42 comprobaciones de seguimiento en
+[ngspice](validacion/rev4.0/README.md), incluidos los finales de carrera y la
+parada con luz pareja. Quedan por comprobar en físico el sentido de giro, la
+calibración de los KY-032 y la altura del regulador bajo la tapa.
+
+## Estructura del repositorio
+
+| Ruta | Versión | Contenido |
+| --- | --- | --- |
+| [`Panel_Solar_Omega.pdf`](Panel_Solar_Omega.pdf) | 1 | Paper |
+| [`Solar_Omega.pdsprj`](Solar_Omega.pdsprj) | 1 | Simulación en Proteus |
+| [`PCB/`](PCB/README.md) | 2 | Proyecto de KiCad, lista de materiales y archivos de fabricación |
+| [`3D/`](3D/README.md) | 2 | Diseño mecánico y piezas para imprimir |
+| [`validacion/`](validacion/README.md) | 2 | Simulaciones en ngspice de cada revisión de la PCB |
+| `docs/images/` | 1 y 2 | Imágenes de este README |
 
 ## Autores
 

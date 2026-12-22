@@ -1,5 +1,9 @@
 # Validación SPICE del seguidor solar
 
+Esta carpeta corresponde a la PCB de la
+[versión 2](../README.md#versión-2-control-analógico-en-pcb). La versión 1, en
+protoboard, se simuló en [Proteus](../README.md#simulación-en-proteus).
+
 Este informe conserva el punto de partida con L293D. La [revisión 3.2](rev3.2/README.md)
 agregó la zona de parada y otra etapa de potencia, y la [revisión 4.0](rev4.0/README.md),
 que es la placa actual, simplifica el circuito y repite los ensayos.
